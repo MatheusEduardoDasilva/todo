@@ -4,6 +4,14 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Plus, List, ListCheck, ListX, SquarePen , Trash2, Sigma } from 'lucide-react';
 import { Badge } from "@/components/ui/badge"
+import {AlertDialog,AlertDialogAction,AlertDialogCancel, AlertDialogContent,AlertDialogDescription, AlertDialogFooter,  AlertDialogHeader,  AlertDialogTitle, AlertDialogTrigger  } from "@/components/ui/alert-dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+ 
+
+ 
+  
+ 
+  
 
 const Home = () => {
 return (
@@ -30,19 +38,53 @@ return (
           <div className="h-8 flex justify-between items-center">
             <div className="w-1 h-full bg-violet-400"></div>
             <p className="flex-1 px-2 text-sm">Estudar Reack</p>
-            <div className="flex items-center " >
-              <SquarePen className="cursor-pointer" size={16}/> 
+            <div className="flex items-center gap-1 " >
+              <Dialog>
+                <DialogTrigger asChild>
+                  <SquarePen className="cursor-pointer" size={16}/> 
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Editar Tarefa</DialogTitle>
+                  </DialogHeader>
+                  <div className="flex gap-2">
+                    <Input placeholder="Editar tarefa"/>
+                    <Button className="cursor-po">Editar</Button>
+                  </div>
+                </DialogContent>
+              </Dialog> 
               <Trash2  className="cursor-pointer" size={16}/>
             </div>
           </div>
         </div>
+        
+
 
           <div className="flex justify-between mt-4">
             <div className="flex gap-1 items-center">
               <ListCheck size={12}/>
               <p className="text-xs">Tarefas Concluidas (3/3)</p>
             </div>
-            <Button className="text-xs h-7 cursor-pointer" variant="outline"><Trash2 />Limpar Tarefaz Concluidas</Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  
+                  <Button className="text-xs h-7 cursor-pointer" variant="outline"><Trash2 />Limpar Tarefaz Concluidas</Button>
+                
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+
+                    <AlertDialogTitle>Tem certeza que deseja escluir X itens</AlertDialogTitle>
+
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+
+                    <AlertDialogAction>Sim</AlertDialogAction>
+                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
           </div>
 
 
@@ -54,8 +96,14 @@ return (
           <Sigma size={14} />
           <p className="text-xs">3 Tarefas no total</p>
         </div>
+
+
+
+      
+
+
   </CardContent>
-  
+ 
   </Card>
  </main>
 )
